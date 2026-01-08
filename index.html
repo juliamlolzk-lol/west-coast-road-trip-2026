@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>West Coast Road Trip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Baskervville', serif;
+      background-color: #013220;
+      color: white;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero .arrow {
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,20%,50%,80%,100% { transform: translateY(0); }
+      40% { transform: translateY(10px); }
+      60% { transform: translateY(5px); }
+    }
+
+    /* Main container */
+    .container {
+      max-width: 60%;
+      margin: 0 auto;
+      padding: 3rem 0;
+      text-align: justify;
+    }
+
+    /* Accordion */
+    .accordion {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      padding: 1rem;
+      transition: background 0.3s;
+    }
+
+    .accordion:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .accordion.active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .accordion h2 {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .place {
+      font-style: italic;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Dekoracje pionowe paski po bokach */
+    .side-bar {
+      position: fixed;
+      top: 0;
+      width: 50px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      color: rgba(255,255,255,0.2);
+      font-size: 1rem;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .left-bar {
+      left: 0;
+    }
+
+    .right-bar {
+      right: 0;
+    }
+
+    .side-bar span {
+      margin: 0.5rem 0;
+      font-weight: bold;
+      letter-spacing: 0.1rem;
+    }
+
+    /* Responsywność */
+    @media(max-width: 1200px) {
+      .container {
+        max-width: 80%;
+      }
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        max-width: 90%;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .side-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dekoracyjne paski powtarzające nazwy stanów -->
+  <div class="side-bar left-bar" id="left-bar"></div>
+  <div class="side-bar right-bar" id="right-bar"></div>
+
+  <!-- Hero z miejscem na własne zdjęcie -->
+  <section class="hero" id="hero" data-image="zdjecie1.jpeg">
+    <div class="hero-content">
+      <h1>WEST COAST ROAD TRIP</h1>
+      <p>Start your adventure here</p>
+      <div class="arrow">&#8595;</div>
+    </div>
+  </section>
+
+  <!-- Accordion / Plan podróży -->
+  <div class="container">
+    <h1 style="text-align:center; margin-bottom:2rem;">West Coast Trip – Styczeń 2026</h1>
+
+    <!-- 15.01 -->
+    <div class="accordion">
+      <h2>15.01 – <span class="place">San Francisco</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Przylot 15:00</li>
+          <li>Odbiór auta</li>
+          <li>Wieczorny spacer po mieście</li>
+          <li>Nocleg: Inn on Broadway, San Francisco</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 16.01 -->
+    <div class="accordion">
+      <h2>16.01 – <span class="place">San Francisco</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Cały dzień w SF: Golden Gate, Pier 39, Twin Peaks, Alamo Square</li>
+          <li>Nocleg: Inn on Broadway</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 17.01 -->
+    <div class="accordion">
+      <h2>17.01 – <span class="place">San Francisco → Carmel-by-the-Sea → Big Sur → San Simeon</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Wyjazd SF: 9:00</li>
+          <li>Monterey: 10:30–11:00 (kawa / tankowanie)</li>
+          <li>Carmel-by-the-Sea: 11:15–12:15 (spacer + lunch)</li>
+          <li>Big Sur photostopy:
+            <ul>
+              <li>Bixby Bridge: 13:00–13:30</li>
+              <li>Garrapata Bluff Pullouts: 13:40–14:00</li>
+              <li>Pfeiffer Beach / Keyhole Rock: 14:15–15:15</li>
+              <li>McWay Falls: 15:30–16:00</li>
+            </ul>
+          </li>
+          <li>Przejazd do San Simeon: 16:00–17:30</li>
+          <li>Nocleg: Lodge, San Simeon</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 18.01 -->
+    <div class="accordion">
+      <h2>18.01 – <span class="place">San Simeon → Santa Barbara → Malibu → Los Angeles</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Wyjazd: 9:00</li>
+          <li>Santa Barbara: 11:30–12:30 (krótki spacer + lunch)</li>
+          <li>Malibu: 14:00–14:45 (widok na ocean)</li>
+          <li>Przyjazd do Los Angeles: 16:30–17:30</li>
+          <li>Nocleg: Homes, Los Angeles</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 19.01 -->
+    <div class="accordion">
+      <h2>19.01 – <span class="place">Los Angeles</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Zwiedzanie: Hollywood, Griffith Observatory, Venice Beach, Santa Monica</li>
+          <li>Nocleg: Homes, Los Angeles</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 20.01 -->
+    <div class="accordion">
+      <h2>20.01 – <span class="place">Los Angeles → San Juan Capistrano → San Diego</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Wyjazd: 9:00</li>
+          <li>San Juan Capistrano: 10:15–11:15 (Mission + kawa / spacer)</li>
+          <li>Przyjazd do San Diego: 14:00–14:30</li>
+          <li>Reszta dnia: plaża / sunset do 17:00</li>
+          <li>Nocleg: City 24, San Diego</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 21.01 -->
+    <div class="accordion">
+      <h2>21.01 – <span class="place">San Diego</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Zwiedzanie: Sunset Cliffs, Gaslamp Quarter, Balboa Park</li>
+          <li>Nocleg: City 24, San Diego</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 22.01 -->
+    <div class="accordion">
+      <h2>22.01 – <span class="place">San Diego → Palm Springs → Yucca Valley</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Wyjazd: 9:00</li>
+          <li>Palm Springs: 12:00–14:00 (lunch + spacer + windmills)</li>
+          <li>Przyjazd do Yucca Valley: 15:30–16:00</li>
+          <li>Chill / basen do 18:00</li>
+          <li>Joshua Tree night sky: 19:00–21:00</li>
+          <li>Nocleg: Yucca Valley / Twentynine Palms, Yucca Valley</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 23.01 -->
+    <div class="accordion">
+      <h2>23.01 – <span class="place">Joshua Tree → Oatman → Route 66 → Williams</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Joshua Tree NP: 9:00–13:00
+            <ul>
+              <li>Hidden Valley: 9:00–10:00</li>
+              <li>Barker Dam: 10:15–10:45</li>
+              <li>Skull Rock: 11:00–11:30</li>
+              <li>Keys View: 12:00–12:30</li>
+              <li>Cholla Cactus Garden (opcjonalnie): 12:45–13:15</li>
+            </ul>
+          </li>
+          <li>Lunch: 13:15–13:45</li>
+          <li>Oatman (ghost town / osły): 15:30–16:15</li>
+          <li>Seligman (Route 66): 16:45–17:15</li>
+          <li>Przyjazd do Williams: 18:30–19:00</li>
+          <li>Nocleg: Holiday Inn, Williams</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 24.01 -->
+    <div class="accordion">
+      <h2>24.01 – <span class="place">Williams → Grand Canyon South Rim → Las Vegas</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Wyjazd Williams: 8:00</li>
+          <li>Grand Canyon South Rim: 9:00–13:00
+            <ul>
+              <li>Mather Point: 9:00–9:30</li>
+              <li>Yavapai Point: 9:45–10:15</li>
+              <li>Desert View / inne punkty: 10:30–12:30</li>
+            </ul>
+          </li>
+          <li>Lunch: 12:30–13:00</li>
+          <li>Przejazd do Las Vegas: 13:00–17:30</li>
+          <li>Nocleg: Ceasars, Las Vegas</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 25.01 -->
+    <div class="accordion">
+      <h2>25.01 – <span class="place">Las Vegas → Valley of Fire → Hoover Dam → Las Vegas</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Wyjazd LV: 8:30–9:00</li>
+          <li>Valley of Fire: 9:45–13:30
+            <ul>
+              <li>Fire Wave: 9:45–10:15</li>
+              <li>White Domes: 10:30–11:00</li>
+              <li>Elephant Rock: 11:15–11:45</li>
+              <li>Drogi wijące się przez czerwone skały: 12:00–13:00</li>
+            </ul>
+          </li>
+          <li>Lunch / snack: 13:00–13:30</li>
+          <li>Hoover Dam: 15:00–16:00</li>
+          <li>Powrót do Las Vegas: 16:30–17:00</li>
+          <li>Nocleg: Ceasars, Las Vegas</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 26.01 -->
+    <div class="accordion">
+      <h2>26.01 – <span class="place">Las Vegas</span></h2>
+      <div class="panel">
+        <ul>
+          <li>Zwiedzanie LV</li>
+          <li>Wylot z LAS</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Accordion
+    const accordions = document.querySelectorAll('.accordion');
+    accordions.forEach(acc => {
+      acc.addEventListener('click', () => {
+        acc.classList.toggle('active');
+        const panel = acc.querySelector('.panel');
+        if(panel.style.maxHeight){
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+      });
+    });
+
+    // Ustawienie zdjęcia hero
+    const hero = document.getElementById('hero');
+    const imageUrl = hero.getAttribute('data-image');
+    hero.style.backgroundImage = `url('${imageUrl}')`;
+
+    // Wypełnianie pasków powtarzającymi stanami
+    const states = ["CALIFORNIA","NEVADA","ARIZONA"];
+    const leftBar = document.getElementById('left-bar');
+    const rightBar = document.getElementById('right-bar');
+
+    for(let i=0;i<50;i++){
+      states.forEach(state=>{
+        const spanLeft = document.createElement('span');
+        spanLeft.textContent = state;
+        leftBar.appendChild(spanLeft);
+
+        const spanRight = document.createElement('span');
+        spanRight.textContent = state;
+        rightBar.appendChild(spanRight);
+      });
+    }
+  </script>
+</body>
+</html>
